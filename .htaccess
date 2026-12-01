@@ -1,0 +1,13 @@
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^includes/ - [F,L]
+  RewriteRule ^config\.php$ - [F,L]
+  RewriteCond %{REQUEST_URI} ^(.*)\.html$
+  RewriteRule \.html$ %1.php [R=302,L,NE,QSA]
+</IfModule>
+
+<FilesMatch "^(config\.php)$">
+  Require all denied
+</FilesMatch>
